@@ -1,0 +1,20 @@
+Working with packages:
+ - Search:  pkg search <query>
+ - Install: pkg install <package>
+ - Upgrade: pkg upgrade
+
+Report issues at https://bugs.termux.com
+~ $ pkg update && pkg upgrade -y
+Get:1 https://termux.net stable InRelease [1089 B]
+Get:2 https://termux.net stable/main aarch64 Packages [254 kB]
+Fetched 255 kB in 2s (164 kB/s)
+All packages are up to date.
+Hit:1 https://termux.net stable InRelease
+All packages are up to date.
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
+~ $ pkg install nodejs git -y
+nodejs is already the newest version (26.3.1).
+git is already the newest version (2.54.0).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0

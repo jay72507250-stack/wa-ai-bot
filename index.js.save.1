@@ -1,0 +1,107 @@
+find / -name "index.js" 2>/dev/null
+Working with packages:
+ - Search:  pkg search <query>
+ - Install: pkg install <package>
+ - Upgrade: pkg upgrade
+
+Report issues at https://bugs.termux.com
+~ $ pkg update && pkg upgrade -y
+Get:1 https://termux.net stable InRelease [1089 B]
+Get:2 https://termux.net stable/main aarch64 Packages [254 kB]
+Fetched 255 kB in 2s (164 kB/s)
+All packages are up to date.
+Hit:1 https://termux.net stable InRelease
+All packages are up to date.
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
+~ $ pkg install nodejs git -y
+nodejs is already the newest version (26.3.1).
+git is already the newest version (2.54.0).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
+~ $ mkdir wa-bot && cd wa-bot
+~/wa-bot $ npm init -y
+Wrote to /data/data/com.termux/files/home/wa-bot/package.json:
+
+{
+  "name": "wa-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+
+
+⠙
+~/wa-bot $ npm install @whiskeysockets/baileys @hapi/boom qrcode-terminal
+⠏
+
+added 71 packages, and audited 72 packages in 19s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn allow-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   @whiskeysockets/baileys@7.0.0-rc14 (preinstall: node ./engine-requirements.js)
+npm warn allow-scripts   protobufjs@7.6.5 (postinstall: node scripts/postinstall)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+~/wa-bot $
+~/wa-bot $ const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require("@whiskeysockets/baileys");
+bash: syntax error near unexpected token `('
+~/wa-bot $ const { Boom } = require("@hapi/boom");
+bash: syntax error near unexpected token `('
+~/wa-bot $
+~/wa-bot $ async function startBot() {
+bash: syntax error near unexpected token `('
+~/wa-bot $     const { state, saveCreds } = await useMultiFileAuthState("auth_info");
+bash: syntax error near unexpected token `('
+~/wa-bot $
+~/wa-bot $     const sock = makeWASocket({
+bash: syntax error near unexpected token `('
+~/wa-bot $         auth: state,
+No command auth: found, did you mean:
+ Command iauth in package ircd-irc2
+ Command xauth in package xorg-xauth from the x11-repo repository
+~/wa-bot $         printQRInTerminal: true
+printQRInTerminal:: command not found
+~/wa-bot $     });
+bash: syntax error near unexpected token `}'
+~/wa-bot $
+~/wa-bot $     sock.ev.on("creds.update", saveCreds);
+bash: syntax error near unexpected token `"creds.update",'
+~/wa-bot $
+~/wa-bot $     sock.ev.on("connection.update", (update) => {
+bash: syntax error near unexpected token `"connection.update",'
+~/wa-bot $         const { connection, lastDisconnect } = update;
+No command const found, did you mean:
+ Command cpnt in package chntpw
+ Command ctest in package cmake
+ Command host in package dnsutils
+ Command dunst in package dunst from the x11-repo repository
+ Command cast in package foundry
+ Command gost in package gost
+ Command count in package llvm-tools
+ Command most in package most
+ Command chpst in package runit
+~/wa-bot $         if (connection === "close") {
+bash: syntax error near unexpected token `{'
+~/wa-bot $             const shouldReconnect = new Boom(lastDisconnect?.error)?.output?.statusCode !== DisconnectReason.loggedOut;
+bash: syntax error near unexpected token `('
+~/wa-bot $             if (shouldReconnect) startBot();bash: syntax error near unexpected token `startBot'
+~/wa-bot $         } else if (connection === "open") {
+bash: syntax error near unexpected token `}'
+~/wa-bot $             console.log("✅ WhatsApp Connected!");
+bash: syntax error near unexpected token `"✅ WhatsApp Connected!"'
+~/wa-bot $         }
+bash: syntax error near unexpected token `}'
+~/wa-bot $     });
+bash: syntax error near unexpected token `}'
+~/wa-bot $
